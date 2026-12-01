@@ -24,7 +24,6 @@
         </div>
 
         <div class="flex items-center gap-4">
-            {{-- Notifikasi --}}
             <button class="relative rounded-full p-2 text-zinc-500 transition hover:bg-stone-100" aria-label="Notifikasi">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/>
