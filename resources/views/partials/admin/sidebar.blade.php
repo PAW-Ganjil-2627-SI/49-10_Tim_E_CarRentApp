@@ -1,5 +1,4 @@
 @php
-    
     $link = function (array $names) {
         foreach ($names as $name) {
             if (Route::has($name)) {
@@ -34,19 +33,21 @@
             'match'  => ['paket.index*'],
             'icon'   => 'M20 7l-8-4-8 4v10l8 4 8-4V7z',
         ],
-         [
+        [
             'label'  => 'Bengkel',
             'routes' => ['bengkel.index'],
             'match'  => ['bengkel.index*'],
             'icon'   => 'M20 7l-8-4-8 4v10l8 4 8-4V7z',
         ],
-
     ];
 
     $general = [
-        ['label' => 'Settings', 'icon' => 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 11-14 0 7 7 0 0114 0z'],
-        ['label' => 'Kontak',   'icon' => 'M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z'],
-        ['label' => 'Logout',   'icon' => 'M15 12H3m0 0l4-4m-4 4l4 4M10 5V4a1 1 0 011-1h8a1 1 0 011 1v16a1 1 0 01-1 1h-8a1 1 0 01-1-1v-1'],
+        [
+            'label'  => 'Kontak',
+            'routes' => ['admin.kontak'],
+            'match'  => ['admin.kontak*'],
+            'icon'   => 'M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z',
+        ],
     ];
 @endphp
 
@@ -90,20 +91,40 @@
         @endforeach
     </nav>
 
-    
+   
     <p class="mb-3 mt-8 px-3 text-[11px] font-semibold uppercase tracking-widest text-black">General</p>
     <nav class="space-y-1">
         @foreach ($general as $item)
-            <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-black transition hover:bg-stone-100">
+            @php
+                $isActive = ! empty($item['match']) && request()->routeIs(...$item['match']);
+            @endphp
+            <a href="{{ $link($item['routes']) }}"
+               @if($isActive) aria-current="page" @endif
+               @class([
+                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition',
+                'bg-amber-400 font-semibold text-white shadow-lg shadow-amber-400/30' => $isActive,
+                'text-black hover:bg-stone-100' => ! $isActive,
+            ])>
                 <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/>
                 </svg>
                 {{ $item['label'] }}
             </a>
         @endforeach
+
+      
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit"
+                    class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-black transition hover:bg-red-50 hover:text-red-600">
+                <svg class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H3m0 0l4-4m-4 4l4 4M10 5V4a1 1 0 011-1h8a1 1 0 011 1v16a1 1 0 01-1 1h-8a1 1 0 01-1-1v-1"/>
+                </svg>
+                Logout
+            </button>
+        </form>
     </nav>
 
- 
     {{-- <div class="mt-auto rounded-xl bg-stone-100 p-4">
         <p class="text-sm font-semibold text-black">Butuh bantuan?</p>
         <p class="mt-1 text-xs text-black/60">Hubungi tim support kapan saja.</p>
