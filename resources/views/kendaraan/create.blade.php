@@ -58,6 +58,24 @@
         </select>
         @error('tipe_transmisi')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
       </div>
+
+      {{-- Paket Rental --}}
+      <div class="sm:col-span-2">
+        <label for="paket_rental_id" class="text-sm font-medium">Paket Rental</label>
+        <select id="paket_rental_id" name="paket_rental_id"
+                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200">
+          <option value="">-- Pilih Paket --</option>
+          @foreach($pakets as $paket)
+            <option value="{{ $paket->id }}" @selected((string) $v('paket_rental_id') === (string) $paket->id)>
+              {{ $paket->nama_paket }} ({{ $paket->jenis_paket }}, {{ $paket->durasi }} hari) - Rp {{ number_format($paket->harga, 0, ',', '.') }}
+            </option>
+          @endforeach
+        </select>
+        @if($pakets->isEmpty())
+          <p class="mt-1 text-xs text-amber-600">Belum ada paket rental. Buat paket terlebih dahulu.</p>
+        @endif
+        @error('paket_rental_id')<p class="mt-1 text-xs text-red-500">{{ $message }}</p>@enderror
+      </div>
     </div>
 
     <div>
@@ -104,13 +122,13 @@
           'bg-slate-100' => ! ($editing && $kendaraan->id === $k->id),
           'bg-amber-50 ring-1 ring-amber-300' => $editing && $kendaraan->id === $k->id,
         ])>
-          
+
           <div class="min-w-0">
             <p class="truncate text-sm font-semibold">{{ $k->merk }}</p>
             <p class="text-xs text-slate-500">{{ $k->nomor_plat }}</p>
+            <p class="truncate text-xs text-amber-600">{{ $k->paketRental->nama_paket ?? 'Belum ada paket' }}</p>
           </div>
 
-        
           <div class="flex shrink-0 items-center gap-2">
             <a href="{{ route('admin.kendaraan.edit', $k) }}"
                title="Edit" aria-label="Edit {{ $k->merk }}"

@@ -17,6 +17,7 @@ return new class extends Migration
         $table->string('merk');
         $table->year('tahun_pembuatan');
         $table->enum('tipe_transmisi', ['Manual', 'Automatic']);
+       $table->foreignId('paket_rental_id')->nullable()->constrained('paket_rental')->nullOnDelete();
         $table->timestamps();
      });
     }
