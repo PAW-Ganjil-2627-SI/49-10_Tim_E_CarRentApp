@@ -57,6 +57,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('drivers', DriverController::class)->middleware('role:admin');
 });
 
+Route::get('/api/drivers', function () {
+    return \App\Models\Driver::all();
+});
+
 
 
 // ini buat user nanti
