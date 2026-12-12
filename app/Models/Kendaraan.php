@@ -10,10 +10,17 @@ class Kendaraan extends Model
     use HasFactory;
 
     protected $fillable = [
-        'nomor_plat',
-        'merk',
+        'nomor_plat', 
+        'merk', 
         'tahun_pembuatan',
-        'tipe_transmisi',
-        'foto',
+        'tipe_transmisi', 
+        'foto', 
+        'paket_rental_id',
     ];
+
+    public function paketRental()
+    {
+        return $this->belongsTo(PaketRental::class, 'paket_rental_id');
+    }
+
 }

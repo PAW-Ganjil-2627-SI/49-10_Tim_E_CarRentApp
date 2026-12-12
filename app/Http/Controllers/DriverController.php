@@ -40,10 +40,10 @@ class DriverController extends Controller
 
     public function edit($id)
     {
-        // Mengambil data driver yang akan diedit
+        
         $data = Driver::findOrFail($id);
 
-        // Mengambil semua data driver untuk list di samping
+        
         $drivers = Driver::all();
 
         return view('drivers.edit', compact('data', 'drivers'));

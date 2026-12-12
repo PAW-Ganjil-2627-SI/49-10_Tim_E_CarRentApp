@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kendaraan;
+use App\Models\PaketRental;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -11,9 +12,10 @@ class KendaraanController extends Controller
 {
     public function create()
     {
-        $kendaraans = Kendaraan::latest()->get();
+        $kendaraans = Kendaraan::with('paketRental')->latest()->get();
+        $pakets     = PaketRental::all();
 
-        return view('kendaraan.create', compact('kendaraans'));
+        return view('kendaraan.create', compact('kendaraans', 'pakets'));
     }
 
     public function store(Request $request)
@@ -23,6 +25,7 @@ class KendaraanController extends Controller
             'nomor_plat'      => 'required|string|max:20|unique:kendaraans,nomor_plat',
             'tahun_pembuatan' => 'required|digits:4',
             'tipe_transmisi'  => 'required|in:Manual,Automatic',
+            'paket_rental_id' => 'required|exists:paket_rental,id',
             'foto'            => 'nullable|image|max:2048',
         ]);
 
@@ -39,19 +42,25 @@ class KendaraanController extends Controller
 
     public function edit(Kendaraan $kendaraan)
     {
-        $kendaraans = Kendaraan::latest()->get();
+        $kendaraans = Kendaraan::with('paketRental')->latest()->get();
+        $pakets     = PaketRental::all();
 
-        return view('kendaraan.create', compact('kendaraans', 'kendaraan'));
+        return view('kendaraan.create', compact('kendaraans', 'kendaraan', 'pakets'));
     }
 
     public function update(Request $request, Kendaraan $kendaraan)
     {
         $data = $request->validate([
             'merk'            => 'required|string|max:255',
-            'nomor_plat'      => ['required', 'string', 'max:20',Rule::unique('kendaraans', 'nomor_plat')->ignore($kendaraan->id),
+            'nomor_plat'      => [
+                'required',
+                'string',
+                'max:20',
+                Rule::unique('kendaraans', 'nomor_plat')->ignore($kendaraan->id),
             ],
             'tahun_pembuatan' => 'required|digits:4',
             'tipe_transmisi'  => 'required|in:Manual,Automatic',
+            'paket_rental_id' => 'required|exists:paket_rental,id',
             'foto'            => 'nullable|image|max:2048',
         ]);
 
