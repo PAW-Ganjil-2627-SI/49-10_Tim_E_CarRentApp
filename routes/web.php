@@ -12,10 +12,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
-Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.process');
-});
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
@@ -61,3 +59,6 @@ Route::middleware('auth')->group(function () {
 
 // ini buat user nanti
 Route::view('/user/dashboard', 'user.userdashboard')->middleware(['auth', 'role:user'])->name('user.dashboard');
+Route::get('/api/kendaraan', function () {
+    return \App\Models\Kendaraan::all();
+});
