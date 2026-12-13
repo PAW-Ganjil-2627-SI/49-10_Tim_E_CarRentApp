@@ -14,7 +14,7 @@
         <div id="intro-bg" class="absolute inset-0 bg-black"></div>
         <span id="intro-brand"
               class="relative opacity-0 origin-top-left text-white text-5xl md:text-7xl font-semibold uppercase tracking-[0.3em] will-change-transform">
-            HITAM
+            CAR RENT
         </span>
     </div>
 
@@ -29,7 +29,7 @@
 
             <a id="nav-brand"
                class="col-start-2 justify-self-center text-xl font-semibold uppercase tracking-[0.3em] text-neutral-900 opacity-0">
-                HITAM
+                CAR RENT
             </a>
 
             <div class="col-start-3 flex items-center justify-end gap-4">
