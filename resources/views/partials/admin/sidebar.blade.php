@@ -42,18 +42,15 @@
     ];
 
     $general = [
-<<<<<<< HEAD
         ['label' => 'Settings', 'icon' => 'M12 15a3 3 0 100-6 3 3 0 000 6zM19 12a7 7 0 11-14 0 7 7 0 0114 0z'],
         ['label' => 'Kontak',   'icon' => 'M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z'],
         ['label' => 'Logout',   'icon' => 'M15 12H3m0 0l4-4m-4 4l4 4M10 5V4a1 1 0 011-1h8a1 1 0 011 1v16a1 1 0 01-1 1h-8a1 1 0 01-1-1v-1', 'route' => 'logout'],
-=======
         [
             'label'  => 'Kontak',
             'routes' => ['admin.kontak'],
             'match'  => ['admin.kontak*'],
             'icon'   => 'M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z',
         ],
->>>>>>> upstream/main
     ];
 @endphp
 
