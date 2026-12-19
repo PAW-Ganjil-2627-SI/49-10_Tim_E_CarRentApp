@@ -66,7 +66,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 17h14M6 17l1-6h10l1 6M8 17v2m8-2v2"/>
             </svg>
         </span>
-        <span class="text-lg font-bold tracking-widest text-black">HITAM</span>
+        <span class="text-lg font-bold tracking-widest text-black">CAR RENT</span>
     </a>
 
     
